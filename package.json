@@ -1,0 +1,42 @@
+{
+  "name": "video_compressor",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "compress": "node dist/index.js --roots \"D:/SOURCE_HERE\" --dest \"D:/DEST_HERE\" --mode optimal",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/fluent-ffmpeg": "^2.1.28",
+    "@types/glob": "^8.1.0",
+    "@types/node": "^25.0.9",
+    "@types/open": "^6.1.0",
+    "@types/pg": "^8.16.0",
+    "@types/systeminformation": "^3.23.1",
+    "@types/yargs": "^17.0.35",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "fast-glob": "^3.3.3",
+    "ffmpeg-static": "^5.3.0",
+    "fluent-ffmpeg": "^2.1.3",
+    "open": "^8.4.2",
+    "p-limit": "^3.1.0",
+    "pg": "^8.17.1",
+    "socket.io": "^4.8.3",
+    "systeminformation": "^5.30.5",
+    "yargs": "^17.7.2"
+  }
+}

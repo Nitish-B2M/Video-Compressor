@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Compressor Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Video Compressor</h1>
+            <div class="header-controls">
+                <div class="status-indicator" id="connectionStatus">Connected</div>
+            </div>
+        </header>
+
+        <main>
+            <div class="grid-layout">
+                <section class="config-panel glass-panel">
+                    <h2>Configuration</h2>
+
+                    <div class="stats-mini-panel">
+                        <div class="stat-item">
+                            <span class="label">CPU</span>
+                            <span class="value" id="cpuVal">- %</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">RAM</span>
+                            <span class="value" id="memVal">- / - GB</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">GPU</span>
+                            <span class="value" id="gpuVal">-</span>
+                        </div>
+                    </div>
+
+                    <form id="compressForm">
+                        <div class="form-group">
+                            <label>Source Paths (comma separated)</label>
+                            <div class="input-with-btn">
+                                <input type="text" id="roots" placeholder="D:/Videos, E:/MoreVideos" required>
+                                <button type="button" class="btn-icon" id="openSourceBtn"
+                                    title="Open Folder">📂</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Destination Path</label>
+                            <div class="input-with-btn">
+                                <input type="text" id="dest" placeholder="D:/CompressedOutput" required>
+                                <button type="button" class="btn-icon" id="openDestBtn" title="Open Folder">📂</button>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Mode</label>
+                                <select id="mode">
+                                    <option value="basic">Basic (Fast)</option>
+                                    <option value="optimal" selected>Optimal (Balanced)</option>
+                                    <option value="strong">Strong (Smallest)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Concurrency</label>
+                                <input type="number" id="concurrency" value="5" min="1" max="10">
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button type="submit" class="btn-primary" id="startBtn">Start Compression</button>
+                            <button type="button" class="btn-danger hidden" id="cancelBtn">Cancel All</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="active-jobs glass-panel">
+                    <h2>Active Jobs</h2>
+
+                    <div class="progress-container hidden" id="batchProgressContainer">
+                        <div class="progress-info">
+                            <span>Batch Progress</span>
+                            <span id="batchProgressText">0 / 0</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="batchProgressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div id="activeJobsList" class="jobs-list">
+                        <!-- Jobs will appear here -->
+                        <div class="empty-state">No active jobs</div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="history-panel glass-panel">
+                <h2>History</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Mode</th>
+                                <th>Initial</th>
+                                <th>Final</th>
+                                <th>Reduced</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- Rows loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination-controls">
+                    <button id="prevPage" disabled>Previous</button>
+                    <span id="pageInfo">Page 1</span>
+                    <button id="nextPage" disabled>Next</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
